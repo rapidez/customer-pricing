@@ -58,7 +58,7 @@ export const getPrices = async function (products) {
     }
 
     // When we have a request pending, add the products to the list
-    pendingProducts = [...pendingProducts, ...products];
+    pendingProducts = [...new Set([...pendingProducts, ...products])];
     return pendingPromise;
 }
 
